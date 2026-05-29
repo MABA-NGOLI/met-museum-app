@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { getArtworkById, searchArtworks } from '../services/api';
 import SearchBar from '../components/SearchBar';
+import ArtworkCard from '../components/ArtworkCard';
 
 const PAGE_SIZE = 16;
 
@@ -288,9 +289,7 @@ function Home() {
         <div className="filters-inner">
           <span className="filters-label">
             <span className="filters-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" className="filters-icon-svg">
-                <path d="M3 6h18l-7 8v5l-4 2v-7z" />
-              </svg>
+              <i className="bi bi-funnel filters-icon-svg" />
             </span>
             Filtres
           </span>
@@ -338,38 +337,14 @@ function Home() {
 
       <section className="results-grid">
         {visibleResults.map((artwork) => (
-          <article
+          <ArtworkCard
             key={artwork.objectID}
-            className="result-card clickable-card"
-            onClick={() => openArtwork(artwork)}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                openArtwork(artwork);
-              }
-            }}
-            role="button"
-            tabIndex={0}
-          >
-            <button
-              type="button"
-              className={`favorite-chip ${favoriteIds.has(artwork.objectID) ? 'active' : ''}`}
-              onClick={(event) => toggleFavorite(event, artwork.objectID)}
-              aria-label="Ajouter aux favoris"
-            >
-              ♡
-            </button>
-            <img
-              src={artwork.primaryImageSmall || artwork.primaryImage}
-              alt={artwork.title}
-              className="result-image"
-            />
-            <div className="result-body">
-              <h3 className="result-title">{artwork.title || 'Sans titre'}</h3>
-              <p className="result-meta">{artwork.artistDisplayName || 'Artiste inconnu'}</p>
-              <p className="result-meta">{artwork.objectDate || 'Date inconnue'}</p>
-            </div>
-          </article>
+            artwork={artwork}
+            isFavorite={favoriteIds.has(artwork.objectID)}
+            onToggleFavorite={toggleFavorite}
+            onOpen={openArtwork}
+            favoriteLabel="Ajouter aux favoris"
+          />
         ))}
       </section>
 
@@ -378,7 +353,7 @@ function Home() {
           <ul className="pagination mb-0">
             <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
               <button className="page-link" type="button" onClick={() => handlePageChange(currentPage - 1)}>
-                «
+                &laquo;
               </button>
             </li>
             {Array.from({ length: totalPages }, (_, i) => i + 1).slice(0, 3).map((page) => (
@@ -390,7 +365,7 @@ function Home() {
             ))}
             <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
               <button className="page-link" type="button" onClick={() => handlePageChange(currentPage + 1)}>
-                »
+                &raquo;
               </button>
             </li>
           </ul>

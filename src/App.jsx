@@ -19,7 +19,7 @@ function App() {
         <a href="#home" className="brand">MET Gallery</a>
         <div className="nav-actions d-flex align-items-center">
           <a href="#favoris" className="nav-link-btn">
-            <span className="fav-icon">♥</span> Favoris
+            <i className="bi bi-heart-fill fav-icon" aria-hidden="true" /> Favoris
           </a>
         </div>
       </nav>

@@ -3,10 +3,7 @@ function SearchBar({ value, onChange, onEnter }) {
     <div className="search-wrap d-flex justify-content-center">
       <div className="search-input-wrap">
         <span className="search-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="search-icon-svg">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-4-4" />
-          </svg>
+          <i className="bi bi-search search-icon-svg" />
         </span>
         <input
           type="text"
