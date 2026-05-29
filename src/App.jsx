@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import Home from './assets/pages/Home';
-import Favorites from './assets/pages/Favorites';
+import Home from './pages/Home';
+import Favorites from './pages/Favorites';
 
 function App() {
   const [route, setRoute] = useState(window.location.hash || '#home');
