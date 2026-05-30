@@ -1,5 +1,10 @@
 import FavoriteButton from './FavoriteButton';
 
+const normalizeArtist = (name) => {
+  if (!name) return 'Inconnu';
+  return name.trim().toLowerCase() === 'unknown' ? 'Inconnu' : name;
+};
+
 function ArtworkCard({
   artwork,
   isFavorite,
@@ -7,18 +12,24 @@ function ArtworkCard({
   onOpen,
   favoriteLabel,
 }) {
+  const clickable = typeof onOpen === 'function';
+
   return (
     <article
-      className="result-card clickable-card"
-      onClick={() => onOpen(artwork)}
-      onKeyDown={(event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          onOpen(artwork);
-        }
-      }}
-      role="button"
-      tabIndex={0}
+      className={`result-card ${clickable ? 'clickable-card' : ''}`}
+      onClick={clickable ? () => onOpen(artwork) : undefined}
+      onKeyDown={
+        clickable
+          ? (event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                onOpen(artwork);
+              }
+            }
+          : undefined
+      }
+      role={clickable ? 'button' : undefined}
+      tabIndex={clickable ? 0 : undefined}
     >
       <FavoriteButton
         isFavorite={isFavorite}
@@ -32,7 +43,7 @@ function ArtworkCard({
       />
       <div className="result-body">
         <h3 className="result-title">{artwork.title || 'Sans titre'}</h3>
-        <p className="result-meta">{artwork.artistDisplayName || 'Artiste inconnu'}</p>
+        <p className="result-meta">{normalizeArtist(artwork.artistDisplayName)}</p>
         <p className="result-meta">{artwork.objectDate || 'Date inconnue'}</p>
       </div>
     </article>

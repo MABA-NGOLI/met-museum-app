@@ -53,8 +53,7 @@ function Favorites() {
   };
 
   const openArtwork = (artwork) => {
-    const url = artwork.objectURL || `https://www.metmuseum.org/art/collection/search/${artwork.objectID}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    window.location.hash = `#artwork/${artwork.objectID}`;
   };
 
   return (

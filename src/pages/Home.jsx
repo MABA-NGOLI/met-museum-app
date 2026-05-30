@@ -3,38 +3,25 @@ import { getArtworkById, searchArtworks } from '../services/api';
 import SearchBar from '../components/SearchBar';
 import ArtworkCard from '../components/ArtworkCard';
 
-const PAGE_SIZE = 16;
+const PAGE_SIZE = 12;
 
 const departments = [
   { id: '', label: 'Tous les departements' },
-  { id: 1, label: 'American Decorative Arts' },
-  { id: 3, label: 'Ancient Near Eastern Art' },
   { id: 4, label: 'Arms and Armor' },
-  { id: 5, label: 'Arts of Africa, Oceania, and the Americas' },
   { id: 6, label: 'Asian Art' },
-  { id: 7, label: 'The Cloisters' },
-  { id: 8, label: 'The Costume Institute' },
-  { id: 9, label: 'Drawings and Prints' },
   { id: 10, label: 'Egyptian Art' },
   { id: 11, label: 'European Paintings' },
-  { id: 12, label: 'European Sculpture and Decorative Arts' },
-  { id: 13, label: 'Greek and Roman Art' },
-  { id: 14, label: 'Islamic Art' },
-  { id: 15, label: 'The Robert Lehman Collection' },
-  { id: 16, label: 'The Libraries' },
-  { id: 17, label: 'Medieval Art' },
-  { id: 18, label: 'Musical Instruments' },
   { id: 19, label: 'Photographs' },
   { id: 21, label: 'Modern Art' },
 ];
 
 const typeKeywordMap = {
-  Peinture: ['painting'],
-  Sculpture: ['sculpture', 'statue'],
-  Photographie: ['photograph', 'photo'],
-  Dessin: ['drawing', 'print'],
-  Textile: ['textile', 'costume', 'fabric'],
-  Ceramique: ['ceramic', 'pottery'],
+  Peinture: ['painting', 'paintings'],
+  Sculpture: ['sculpture', 'sculptures', 'statue'],
+  Photographie: ['photograph', 'photographs', 'photo'],
+  Dessin: ['drawing', 'drawings', 'print', 'prints'],
+  Textile: ['textile', 'textiles', 'costume', 'fabric'],
+  Ceramique: ['ceramic', 'ceramics', 'pottery'],
 };
 
 function Home() {
@@ -62,6 +49,10 @@ function Home() {
 
   const artworkTypes = Object.keys(typeKeywordMap);
   const totalPages = Math.max(1, Math.ceil(validObjectIds.length / PAGE_SIZE));
+  const pagesToShow = Array.from(
+    { length: Math.min(totalPages, 5) },
+    (_, i) => i + 1,
+  );
 
   const loadArtworkDetails = async (ids) => {
     const settled = await Promise.allSettled(ids.map((id) => getArtworkById(id)));
@@ -206,7 +197,7 @@ function Home() {
       setIsLoading(true);
       setError('');
       try {
-        await startFromSearch({ queryValue: 'painting', selectedDepartment: '' });
+        await startFromSearch({ queryValue: 'museum', selectedDepartment: '' });
       } catch (err) {
         setError(err.message || 'Erreur lors du chargement initial');
       } finally {
@@ -232,7 +223,7 @@ function Home() {
     setError('');
     try {
       await startFromSearch({
-        queryValue: query.trim() || 'painting',
+        queryValue: query.trim() || 'museum',
         selectedDepartment: nextDepartment,
       });
     } catch (err) {
@@ -274,8 +265,7 @@ function Home() {
   };
 
   const openArtwork = (artwork) => {
-    const url = artwork.objectURL || `https://www.metmuseum.org/art/collection/search/${artwork.objectID}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    window.location.hash = `#artwork/${artwork.objectID}`;
   };
 
   return (
@@ -329,10 +319,10 @@ function Home() {
       {error && <p className="status-error">{error}</p>}
       {isLoading && <p className="status-info">Chargement des oeuvres...</p>}
       {!error && !isLoading && visibleResults.length === 0 && (
-        <p className="status-info">Aucune oeuvre a afficher pour le moment.</p>
+        <p className="status-info">Aucune œuvre à afficher pour le moment.</p>
       )}
       {!error && !isLoading && results.length > 0 && (
-        <p className="status-info">{visibleResults.length} oeuvre(s) affichee(s)</p>
+        <p className="status-info">{visibleResults.length} œuvres affichées</p>
       )}
 
       <section className="results-grid">
@@ -356,7 +346,7 @@ function Home() {
                 &laquo;
               </button>
             </li>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).slice(0, 3).map((page) => (
+            {pagesToShow.map((page) => (
               <li key={page} className={`page-item ${currentPage === page ? 'active' : ''}`}>
                 <button className="page-link" type="button" onClick={() => handlePageChange(page)}>
                   {page}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Home from './pages/Home';
 import Favorites from './pages/Favorites';
+import ArtworkDetail from './pages/ArtworkDetail';
 
 function App() {
   const [route, setRoute] = useState(window.location.hash || '#home');
@@ -12,6 +13,8 @@ function App() {
   }, []);
 
   const isFavoritesPage = route === '#favoris';
+  const isArtworkPage = route.startsWith('#artwork/');
+  const artworkId = isArtworkPage ? route.replace('#artwork/', '') : '';
 
   return (
     <div className="app-shell">
@@ -24,7 +27,13 @@ function App() {
         </div>
       </nav>
 
-      {isFavoritesPage ? <Favorites /> : <Home />}
+      {isArtworkPage ? (
+        <ArtworkDetail objectId={artworkId} />
+      ) : isFavoritesPage ? (
+        <Favorites />
+      ) : (
+        <Home />
+      )}
     </div>
   );
 }

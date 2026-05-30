@@ -8,7 +8,7 @@ function SearchBar({ value, onChange, onEnter }) {
         <input
           type="text"
           className="hero-search"
-          placeholder="Rechercher par titre, artiste, periode..."
+          placeholder="Rechercher par titre, département..."
           value={value}
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={onEnter}
